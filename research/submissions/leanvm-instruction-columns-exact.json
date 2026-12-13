@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM instruction-table columns are exact: widths 13/7/14/14, duplicate-free names, counter and operand indices",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, with no hypotheses: arithColumns/setColumns/derefColumns/jumpColumns have lengths 13/7/14/14; all four column-name lists are duplicate-free; columnIndexByName places cnt_bc at 12/6/13/11 in the four tables respectively; pc and va_0 sit at arith indices 0 and 5, k_0 at set index 3, ptr at deref index 7, and w/b at jump indices 12/13; and indexing any column list at a member name's columnIndexByName index recovers that name.",
+  "novelty": "GitHub code search in MuncleUscles/verified-ethereum on 2026-12-13 returned 0 hits each for arithColumns, setColumns, derefColumns and jumpColumns, and no open PR title or existing submission slug mentions these four tables (checked 384 open PR titles). The closest work covers the KECCAK table's 92 columns and columnIndexByName defect behaviour; neither states the widths, duplicate-freeness, or counter/operand indices of the arith, set, deref and jump tables proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean",
+      "relationship": "Pinned definitions of arithColumns, setColumns, derefColumns, jumpColumns and columnIndexByName (lines 192-214). This artifact proves their exact widths, duplicate-freeness and index positions over those definitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1254",
+      "relationship": "Open PR pinning the KECCAK table's 92 column names and indices 15/40/65. It does not cover the arith, set, deref or jump tables proved here. Context only, not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/tree/research/research/submissions/leanvm-columnindexbyname-unknown-name-defect.json",
+      "relationship": "Existing submission on columnIndexByName behaviour for unknown names. It does not state these tables' widths, duplicate-freeness or indices. Context only, not a formal dependency."
+    }
+  ],
+  "research_direction": "Pinned leanVM verifier layout conformance: exact instruction-table column widths, names and indices.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Candidate facts checked 2026-12-13: GitHub code search in MuncleUscles/verified-ethereum returned 0 hits each for arithColumns, setColumns, derefColumns, jumpColumns; 384 open PR titles and 542 existing submission slugs contain none of these names. Upstream leanVM pinned at b813e6792f81be77b6b6bef8baae539a0426fe48.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; the column lists and columnIndexByName are its definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Layout.lean",
+        "relationship": "The theorem uses the pinned arithColumns, setColumns, derefColumns, jumpColumns and columnIndexByName definitions directly and formalizes their exact layout.",
+        "title": "Pinned leanVM verifier layout: instruction-table columns"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-instruction-columns-exact.json",
+    "reproduce": "Run the trusted pnp check research/submissions/leanvm-instruction-columns-exact.json (static bundle check); hosted Lean runs after the signed claim is submitted."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0Ad0E980DfEDaD2907930B23774d91df92Ef68A5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Proof and record drafted by Muse Spark via Muse harness, following the ethpq agent guide route (small novel spec, novelty code search, one PR). Proof logic pre-checked standalone with Lean 4.36.0 against transcribed definitions before assembly."
+  },
+  "limitations": "Layout arithmetic only: does not prove the tables' constraints, flushes or bus behaviour are correct, nor that callers look up the right names. The KECCAK table is covered by separate work and excluded here."
+}
